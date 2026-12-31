@@ -6,7 +6,7 @@ $grenze = time() - 90 * 86400;
 $weg = 0;
 foreach (glob($store . '/*', GLOB_ONLYDIR) ?: [] as $dir) {
     if (filemtime($dir) > $grenze) continue;
-    foreach (glob($dir . '/*') ?: [] as $f) @unlink($f);
+    foreach (array_merge(glob($dir . '/*') ?: [], glob($dir . '/.thumb-*') ?: []) as $f) @unlink($f); // inkl. Vorschaubilder
     if (@rmdir($dir)) $weg++;
 }
 echo "Aufgeraeumt: $weg Stapel\n";
