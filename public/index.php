@@ -198,7 +198,7 @@ if (preg_match('#^/f/([a-f0-9]{32})/?$#', $pfad, $m)) {
     $basis = '/f/' . $m[1] . '/';
     $bilder = []; $andere = [];
     foreach ($dateien as $f) {
-        $e = ['n' => basename($f), 'u' => $basis . rawurlencode(basename($f)), 'mb' => round(filesize($f) / 1048576, 2)];
+        $e = ['n' => basename($f), 'u' => $basis . rawurlencode(basename($f)), 'mb' => (filesize($f) < 102400 ? max(1, (int)round(filesize($f) / 1024)) . ' KB' : round(filesize($f) / 1048576, 2) . ' MB')];
         if (istBild($f)) $bilder[] = $e; else $andere[] = $e;
     }
     header('Content-Type: text/html; charset=utf-8');
@@ -238,7 +238,7 @@ small{color:#B6BCC9}
     }
     if ($andere) {
         echo '<ul>';
-        foreach ($andere as $a) echo '<li><a href="' . $h($a['u']) . '" target="_blank" rel="noopener">' . $h($a['n']) . '</a><small>' . $a['mb'] . ' MB</small></li>';
+        foreach ($andere as $a) echo '<li><a href="' . $h($a['u']) . '" target="_blank" rel="noopener">' . $h($a['n']) . '</a><small>' . $a['mb'] . '</small></li>';
         echo '</ul>';
     }
     echo '</div>';
